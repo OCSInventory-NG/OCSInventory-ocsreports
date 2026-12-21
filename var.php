@@ -79,7 +79,7 @@ define('GUI_VER', '7082');
 /**
  * GUI Version
  */
-define('GUI_VER_SHOW', '2.12.6');
+define('GUI_VER_SHOW', '2.12.7');
 /**
  * Default GUI language
  */
