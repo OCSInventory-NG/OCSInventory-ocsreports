@@ -82,6 +82,12 @@ if (isset($protectedGet['systemid'])) {
     $systemid = $protectedPost['systemid'];
 }
 
+// systemid is always a numeric hardware/group id; strip non-digits to prevent
+// SQL injection where it is used in unquoted ID=%s query contexts
+if (isset($systemid)) {
+    $systemid = preg_replace('/[^0-9]/', '', $systemid);
+}
+
 if (!($_SESSION['OCS']['profile']->getConfigValue('GROUPS') == "YES")) {
     $sql_verif = "select workgroup from hardware where workgroup='GROUP_4_ALL' and ID='%s'";
     $arg = $systemid;
